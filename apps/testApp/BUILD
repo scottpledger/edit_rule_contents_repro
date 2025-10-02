@@ -19,7 +19,7 @@ js_run_devserver(
         "public/**/*",
         "src/**/*",
     ]) + [
-        "index.html",
+        # "index.html",
         "tsconfig.app.json",
         "tsconfig.json",
         "tsconfig.node.json",
