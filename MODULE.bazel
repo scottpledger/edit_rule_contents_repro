@@ -1,0 +1,48 @@
+module(
+    name = "edit-rule-contents-repro",
+    version = "",
+)
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "aspect_bazel_lib", version = "2.21.2")
+bazel_dep(name = "aspect_rules_js", version = "2.6.0")
+bazel_dep(name = "rules_nodejs", version = "6.5.2")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+# host = use_extension("@aspect_bazel_lib//lib:extensions.bzl", "host", dev_dependency = True)
+# host.host()
+# use_repo(host, "aspect_bazel_lib_host")
+
+# host_platform = use_extension("@platforms//host:extension.bzl", "host_platform")
+# use_repo(host_platform, "host_platform")
+
+node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node", dev_dependency = True)
+node.toolchain(node_version_from_nvmrc = "//:.nvmrc")
+
+# Allows developers to use the matching pnpm version, for example:
+# bazel run -- @pnpm --dir /home/runner/work/rules_js/rules_js install
+pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
+pnpm.pnpm(
+    name = "pnpm",
+    pnpm_version = "9.15.0",
+)
+use_repo(pnpm, "pnpm")
+
+package_json_files = [
+    "@@//:apps/testApp/package.json",
+    "@@//:package.json",
+]
+
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm", dev_dependency = True)
+npm.npm_translate_lock(
+    name = "npm",
+    data = package_json_files + [
+        "@@//:pnpm-lock.yaml",
+        "@@//:pnpm-workspace.yaml",
+    ],
+    npmrc = "//:.npmrc",
+    pnpm_lock = "//:pnpm-lock.yaml",
+)
+use_repo(npm, "npm")
+

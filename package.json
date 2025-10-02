@@ -1,0 +1,9 @@
+{
+  "name": "edit-rule-contents-repro",
+  "author": "scott pledger",
+  "packageManager": "pnpm@9.15.0",
+  "private": true,
+  "pnpm": {
+    "onlyBuiltDependencies": []
+  }
+}

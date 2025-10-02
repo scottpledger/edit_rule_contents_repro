@@ -1,0 +1,16 @@
+# Bazel dirs
+
+bazel-out
+bazel-bin
+bazel-testlogs
+bazel-edit_rule_contents_repro
+bazel-output-base
+bazel-diff
+
+# Other dirs
+
+.caches/
+.git/
+.jj/
+.nx/
+index.scip
